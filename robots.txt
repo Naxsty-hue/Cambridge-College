@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /login/
+Disallow: /set-password/
+
+Sitemap: https://cambridgecollegeikeja.org/sitemap.xml
