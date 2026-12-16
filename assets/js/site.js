@@ -1,4 +1,4 @@
-import { sb, SB_URL, esc, imgUrl } from "./sb.js";
+import { sb, SB_URL, esc, imgUrl, isVid } from "./sb.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fmt = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 $(".menu")?.addEventListener("click", (e) => { const n = $("nav"); const o = n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });
@@ -17,7 +17,7 @@ if (ev) sb.from("events").select("*").gte("event_date", new Date().toISOString()
   ev.innerHTML = data?.length ? data.map((n) => `<article class="card"><p class="tag">${fmt(n.event_date)}</p><h3>${esc(n.title)}</h3><p>${esc(n.description)}</p></article>`).join("") : `<p class="note">No upcoming events at the moment.</p>`;
 });
 if (gal) sb.from("gallery").select("*").order("created_at", { ascending: false }).limit(+gal.dataset.gallery || 60).then(({ data }) => {
-  gal.innerHTML = data?.length ? data.map((g) => `<div><figure class="fig"><img src="${esc(imgUrl(g.path))}" alt="${esc(g.caption || "Cambridge College gallery photo")}" loading="lazy" width="400" height="300"></figure>${g.caption ? `<p class="cap">${esc(g.caption)}</p>` : ""}</div>`).join("") : `<p class="note">Photos will appear here soon.</p>`;
+  gal.innerHTML = data?.length ? data.map((g) => `<div><figure class="fig">${isVid(g.path) ? `<video src="${esc(imgUrl(g.path))}" controls preload="metadata" playsinline aria-label="${esc(g.caption || "Cambridge College gallery video")}" width="400" height="300"></video>` : `<img src="${esc(imgUrl(g.path))}" alt="${esc(g.caption || "Cambridge College gallery photo")}" loading="lazy" width="400" height="300">`}</figure>${g.caption ? `<p class="cap">${esc(g.caption)}</p>` : ""}</div>`).join("") : `<p class="note">Photos and videos will appear here soon.</p>`;
 });
 
 // Forms: sent to the secure submit-form function
